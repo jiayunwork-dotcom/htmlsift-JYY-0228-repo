@@ -288,14 +288,14 @@ func sanitizeElement(p Policy, n *html.Node, rep *Report) *html.Node {
 	if name == "a" && p.RequireRelNofollow {
 		hasHref := false
 		hasRel := false
-		for _, a := range kept {
+		for i, a := range kept {
 			if a.Key == "href" {
 				hasHref = true
 			}
 			if a.Key == "rel" {
 				hasRel = true
 				if !strings.Contains(strings.ToLower(a.Val), "nofollow") {
-					a.Val = a.Val + " nofollow"
+					kept[i].Val = a.Val + " nofollow"
 				}
 			}
 		}
